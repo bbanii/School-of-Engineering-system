@@ -1,0 +1,47 @@
+/* Icon replacements */
+.fas {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    text-align: center;
+}
+
+.fas.fa-bars:before { content: "☰"; }
+.fas.fa-folder-plus:before { content: "📁+"; }
+.fas.fa-plus:before { content: "+"; }
+.fas.fa-search:before { content: "🔍"; }
+.fas.fa-clock:before { content: "⏰"; }
+.fas.fa-check-circle:before { content: "✓"; }
+.fas.fa-inbox:before { content: "📥"; }
+.fas.fa-graduation-cap:before { content: "🎓"; }
+.fas.fa-user-circle:before { content: "👤"; }
+.fas.fa-sign-out-alt:before { content: "↪"; }
+.fas.fa-camera:before { content: "📷"; }
+.fas.fa-save:before { content: "💾"; }
+.fas.fa-file-alt:before { content: "📄"; }
+.fas.fa-user-graduate:before { content: "🎓"; }
+.fas.fa-chalkboard-teacher:before { content: "👨‍🏫"; }
+.fas.fa-bell:before { content: "🔔"; }
+.fas.fa-check-double:before { content: "✓✓"; }
+.fas.fa-paper-plane:before { content: "📨"; }
+.fas.fa-cloud-upload-alt:before { content: "⬆"; }
+.fas.fa-exclamation-triangle:before { content: "⚠"; }
+.fas.fa-edit:before { content: "✎"; }
+.fas.fa-trash:before { content: "🗑"; }
+.fas.fa-eye:before { content: "👁"; }
+.fas.fa-share-alt:before { content: "⤴"; }
+.fas.fa-download:before { content: "⤓"; }
+.fas.fa-arrows-alt:before { content: "↔"; }
+.fas.fa-folder:before { content: "📁"; }
+.fas.fa-folder-open:before { content: "📂"; }
+.fas.fa-chevron-right:before { content: "›"; }
+.fas.fa-times:before { content: "×"; }
+.fas.fa-file:before { content: "📄"; }
+.fas.fa-file-pdf:before { content: "PDF"; }
+.fas.fa-file-word:before { content: "DOC"; }
+.fas.fa-file-excel:before { content: "XLS"; }
+.fas.fa-file-powerpoint:before { content: "PPT"; }
+.fas.fa-file-image:before { content: "IMG"; }
+.fas.fa-file-archive:before { content: "ZIP"; }
+.fas.fa-file-alt:before { content: "TXT"; }

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - UG Admin Dashboard</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f5f5;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .offline-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        h1 {
+            margin: 0;
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin: 0;
+            color: #666;
+            margin-bottom: 1.5rem;
+            max-width: 500px;
+        }
+
+        .retry-button {
+            background: #000;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .retry-button:hover {
+            opacity: 0.9;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #1a1a1a;
+            }
+            
+            h1 {
+                color: #fff;
+            }
+            
+            p {
+                color: #aaa;
+            }
+            
+            .offline-icon {
+                color: #aaa;
+            }
+            
+            .retry-button {
+                background: #fff;
+                color: #000;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-icon">
+        📡
+    </div>
+    <h1>You're Offline</h1>
+    <p>The UG Admin Dashboard requires an internet connection to function properly. Please check your connection and try again.</p>
+    <button class="retry-button" onclick="window.location.reload()">
+        Try Again
+    </button>
+
+    <script>
+        // Check for online status changes
+        window.addEventListener('online', () => {
+            window.location.reload();
+        });
+    </script>
+</body>
+</html>

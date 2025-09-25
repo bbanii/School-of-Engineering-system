@@ -1,0 +1,220 @@
+.file-card {
+    position: relative;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    background: var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.file-card.completed {
+    border-left: 4px solid var(--success);
+    background: linear-gradient(to right, rgba(40, 167, 69, 0.05), transparent 20%);
+}
+
+.file-card.pending {
+    border-left: 4px solid var(--warning);
+    background: linear-gradient(to right, rgba(255, 193, 7, 0.05), transparent 20%);
+}
+
+.file-card.in-progress {
+    border-left: 4px solid var(--info);
+    background: linear-gradient(to right, rgba(23, 162, 184, 0.05), transparent 20%);
+}
+
+.file-card.rejected {
+    border-left: 4px solid var(--danger);
+    background: linear-gradient(to right, rgba(220, 53, 69, 0.05), transparent 20%);
+}
+
+.file-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.file-meta small {
+    color: var(--gray-600);
+    font-size: 12px;
+}
+
+.document-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-200);
+}
+
+.status-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-actions label {
+    font-size: 14px;
+    color: var(--gray-600);
+    margin-bottom: 0;
+}
+
+.document-actions .status-dropdown {
+    min-width: 140px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Responsive styles */
+@media (max-width: 576px) {
+    .document-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .file-actions,
+    .status-actions {
+        width: 100%;
+    }
+    
+    .status-actions {
+        margin-top: 8px;
+    }
+    
+    .document-actions .status-dropdown {
+        flex: 1;
+    }
+}
+
+.status-indicator {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    border: 2px solid white;
+    transition: all 0.3s ease;
+}
+
+.status-indicator.completed {
+    background: linear-gradient(135deg, var(--success), #218838);
+    color: white;
+}
+
+.status-indicator.pending {
+    background: linear-gradient(135deg, var(--warning), #e0a800);
+    color: var(--gray-800);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: auto;
+    transition: all 0.3s ease;
+}
+
+.status-badge.status-completed {
+    background: linear-gradient(135deg, #d4edda, #98d982);
+    color: #155724;
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.2);
+}
+
+.status-badge.status-pending {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    color: #856404;
+    box-shadow: 0 2px 4px rgba(255, 193, 7, 0.2);
+}
+
+.status-badge.status-in-progress {
+    background: linear-gradient(135deg, #d1ecf1, #9fcdff);
+    color: #0c5460;
+    box-shadow: 0 2px 4px rgba(23, 162, 184, 0.2);
+}
+
+.status-badge.status-rejected {
+    background: linear-gradient(135deg, #f8d7da, #f5b9be);
+    color: #721c24;
+    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+}
+
+/* Status dropdown styles */
+.status-dropdown {
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    background-color: white;
+    font-size: 14px;
+    width: 120px;
+    transition: all 0.3s ease;
+}
+
+.status-dropdown:hover,
+.status-dropdown:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+@media (max-width: 768px) {
+    .status-dropdown {
+        width: 100%;
+        margin-top: 8px;
+    }
+}
+
+/* Button status styles */
+.btn.btn-outline-warning {
+    background: rgba(255, 193, 7, 0.05);
+    border-color: rgba(255, 193, 7, 0.2);
+    color: #856404;
+}
+
+.btn.btn-outline-warning:hover {
+    background: var(--warning);
+    color: var(--gray-800);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+}
+
+.btn.btn-success {
+    background: linear-gradient(135deg, var(--success), #218838);
+    color: white;
+}
+
+.btn.btn-success:hover {
+    background: linear-gradient(135deg, #218838, #1e7e34);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+/* Enhanced hover effects */
+.file-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.file-card.completed:hover {
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.15);
+    border-color: var(--success);
+}
+
+.file-card.pending:hover {
+    box-shadow: 0 8px 25px rgba(255, 193, 7, 0.15);
+    border-color: var(--warning);
+}

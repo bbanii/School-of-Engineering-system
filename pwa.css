@@ -1,0 +1,325 @@
+/* PWA-specific styles */
+/* CSS Custom Properties with fallbacks */
+:root {
+  --vh: 1vh;
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
+}
+
+/* Cross-browser viewport height fix */
+html {
+  height: 100vh; /* Fallback */
+  height: -webkit-fill-available;
+  height: -moz-available;
+  height: stretch;
+  height: calc(var(--vh, 1vh) * 100);
+}
+
+/* Prevent scrolling and enable smooth touch handling */
+html, body {
+  position: fixed;
+  width: 100%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Base styles with fallbacks */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  -moz-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+/* Full screen app feel */
+body {
+  height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
+  overflow: hidden;
+  /* Use standard properties with fallbacks */
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--white, #ffffff);
+}
+
+/* App installation prompt */
+.btn-install {
+  display: none;  /* Hidden by default, shown when install prompt available */
+  background: linear-gradient(135deg, var(--ug-blue), var(--ug-light-blue));
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 500;
+  margin-left: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-install:hover {
+  background: linear-gradient(135deg, var(--ug-dark-blue), var(--ug-blue));
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  /* Handle iPhone notch and home indicator */
+  .dashboard-container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "main";
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.visible {
+    transform: translateX(280px);
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+
+  /* Improved touch targets */
+  .btn, 
+  .nav-link,
+  .form-control {
+    min-height: 44px;  /* iOS minimum touch target size */
+  }
+
+  /* Responsive tables */
+  .data-table-container {
+    margin: 0 -1rem;
+    width: calc(100% + 2rem);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table th,
+  .data-table td {
+    white-space: nowrap;
+  }
+
+  /* Modal improvements */
+  .modal .modal-content {
+    max-height: 90vh;
+    width: 100%;
+    margin: 1rem;
+    border-radius: 12px;
+  }
+
+  /* Form improvements */
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-control {
+    font-size: 16px; /* Prevent iOS zoom on focus */
+  }
+
+  /* Improved touch area for buttons */
+  .btn {
+    padding: 0.75rem 1rem;
+  }
+
+  /* Bottom navigation for mobile */
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    padding: 0.75rem 0.5rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.95);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .mobile-nav-item {
+    position: relative;
+    padding: 0.5rem 0;
+  }
+
+  .mobile-nav-item i {
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .mobile-nav-item span {
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+
+  .mobile-nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 3px;
+    background: var(--ug-blue, #000);
+    border-radius: 3px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .mobile-nav {
+      background-color: rgba(26, 26, 26, 0.95);
+      border-top-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+  
+  @supports (padding: max(0px)) {
+    .mobile-nav {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+  }
+
+  .mobile-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    color: var(--gray-600);
+    text-decoration: none;
+  }
+
+  .mobile-nav-item.active {
+    color: var(--ug-blue);
+  }
+
+  .mobile-nav-item i {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .mobile-nav-item span {
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  /* Adjust main content for bottom navigation */
+  .main-content {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    height: calc(100vh - calc(4.5rem + env(safe-area-inset-bottom, 0px)));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Table container adjustments */
+  .data-table-container {
+    margin-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Ensure modals appear above bottom nav */
+  .modal {
+    z-index: 1000;
+  }
+  
+  /* Ensure toast appears above everything */
+  .toast-container {
+    z-index: 1001;
+    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Enhanced touch feedback */
+  .btn:active,
+  .nav-link:active,
+  .mobile-nav-item:active {
+    opacity: 0.7;
+  }
+
+  /* Pull to refresh indicator */
+  .pull-to-refresh {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 1rem;
+  }
+}
+
+/* iPad and larger tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .dashboard-container {
+    grid-template-columns: 80px 1fr;
+  }
+
+  .sidebar {
+    width: 80px;
+  }
+
+  .nav-text {
+    display: none;
+  }
+
+  .nav-icon {
+    width: 100%;
+  }
+
+  .sidebar-logo h1,
+  .sidebar-subtitle {
+    display: none;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --white: #1a1a1a;
+    --gray-100: #2d2d2d;
+    --gray-200: #404040;
+    --gray-800: #e0e0e0;
+    --gray-900: #f5f5f5;
+  }
+
+  body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+  }
+
+  .modal-content,
+  .sidebar,
+  .top-header {
+    background-color: #2d2d2d;
+  }
+
+  .form-control {
+    background-color: #404040;
+    border-color: #555;
+    color: #e0e0e0;
+  }
+
+  .btn-outline {
+    border-color: #555;
+    color: #e0e0e0;
+  }
+}

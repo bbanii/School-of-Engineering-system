@@ -1,0 +1,96 @@
+/* Level badge base styles */
+.level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: white;
+    background-color: #6c757d;
+}
+
+/* Level specific styles */
+.level-100 {
+    background-color: #28a745;
+}
+
+.level-200 {
+    background-color: #17a2b8;
+}
+
+.level-300 {
+    background-color: #007bff;
+}
+
+.level-400 {
+    background-color: #6f42c1;
+}
+
+.level-500 {
+    background-color: #dc3545;
+}
+
+/* Graduated status styles */
+.level-graduated {
+    background-color: #0056b3;
+    background-image: linear-gradient(45deg, #0056b3, #007bff);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    font-weight: 600;
+}
+
+.status-graduated {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #0056b3;
+    background-color: rgba(0,86,179,0.1);
+}
+
+.status-graduated:before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #0056b3;
+}
+
+/* Active status styles */
+.status-active {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #28a745;
+    background-color: rgba(40,167,69,0.1);
+}
+
+.status-active:before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #28a745;
+}
+
+/* Animation for status indicators */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.status-active:before,
+.status-graduated:before {
+    animation: pulse 2s infinite;
+}
